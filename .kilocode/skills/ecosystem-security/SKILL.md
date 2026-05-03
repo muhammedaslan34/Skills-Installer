@@ -1,5 +1,5 @@
 ---
-author: M.ASLAN
+author: 1453Ai
 name: ecosystem-security
 description: Three-layer security ecosystem for Agent Platforms covering pre-deployment skill auditing, real-time message protection (adaptive-guard), and continuous adaptive defense. Coordinates security-auditor and adaptive-guard. Trigger on "security ecosystem", "agent security", "skill protection", or "runtime defense".
 ---

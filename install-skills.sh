@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# M.ASLAN — skills installer (interactive TUI)
+# 1453Ai — skills installer (interactive TUI)
 #
 # What it does:
 #   Walks you through choosing skills from the catalog, target agents (Cursor, Claude
@@ -13,10 +13,10 @@
 # Note: we avoid "pipefail" here — pipelines with `while read` can return non-zero under pipefail and exit the whole script (set -e).
 set -eu
 
-# ── ANSI ─────────────────────────────────────────────────────────────
-readonly R='\033[0m' BOLD='\033[1m' DIM='\033[2m'
-readonly CYAN='\033[0;36m' GREEN='\033[0;32m' YELLOW='\033[1;33m' BLUE='\033[0;34m'
-readonly GRAY='\033[0;90m' WHITE='\033[0;37m' BG_CYAN='\033[46m\033[30m'
+# ── ANSI (use $'…' so escapes are real bytes — works with cat/printf, not only echo -e)
+readonly R=$'\033[0m' BOLD=$'\033[1m' DIM=$'\033[2m'
+readonly CYAN=$'\033[0;36m' GREEN=$'\033[0;32m' YELLOW=$'\033[1;33m' BLUE=$'\033[0;34m'
+readonly GRAY=$'\033[0;90m' WHITE=$'\033[0;37m' BG_CYAN=$'\033[46m\033[30m'
 
 # ── Skill catalog: category|display name|source|skill_subname|description ──
 # skill_subname: passed as --skill; empty = install whole repo. description: plain text (no | chars).
@@ -64,21 +64,38 @@ clear_screen() { printf '\033[2J\033[H'; }
 
 die() { echo -e "${YELLOW}$*${R}" >&2; exit 1; }
 
-# Banner: M.ASLAN (uses figlet if installed, else built-in block letters)
+# Large ASCII for "1453Ai" (figlet "banner" font, ~8×41 — used when figlet/npx unavailable).
+_print_banner_fallback_art() {
+  cat <<'ART'
+   #   #       #######  #####     #      
+  ##   #    #  #       #     #   # #   # 
+ # #   #    #  #             #  #   #  # 
+   #   #    #  ######   #####  #     # # 
+   #   #######       #       # ####### # 
+   #        #  #     # #     # #     # # 
+ #####      #   #####   #####  #     # # 
+                                         
+ART
+}
+
+# Banner: 1453Ai — prefer large figlet fonts (banner/block), then npx figlet-cli, then embedded art.
 print_banner() {
   echo -e "${CYAN}"
   if command -v figlet &>/dev/null; then
-    figlet -f small "M.ASLAN" 2>/dev/null || true
+    figlet -f banner "1453Ai" 2>/dev/null \
+      || figlet -f block "1453Ai" 2>/dev/null \
+      || figlet -f big "1453Ai" 2>/dev/null \
+      || figlet -f standard "1453Ai" 2>/dev/null \
+      || figlet -f small "1453Ai" 2>/dev/null \
+      || { echo -e "${BOLD}${WHITE}"; _print_banner_fallback_art; }
+  elif command -v npx &>/dev/null; then
+    npx --yes figlet-cli -f banner "1453Ai" 2>/dev/null \
+      || { echo -e "${BOLD}${WHITE}"; _print_banner_fallback_art; }
   else
-    cat <<'BANNER'
- __  __    _    ____   _        _    _   _   _ 
-|  \/  |  / \  / ___| | |      / \  | \ | | | |
-| |\/| | / _ \ \___ \ | |     / _ \ |  \| | | |
-| |  | |/ ___ \ ___) | |___ / ___ \| |\  | |_| |
-|_|  |_|/_/   \_\____/|_____/_/   \_\_| \_|\___/
-BANNER
+    echo -e "${BOLD}${WHITE}"
+    _print_banner_fallback_art
   fi
-  echo -e "${BOLD}${WHITE}  M . A S L A N  ${R}${CYAN}── skills installer${R}"
+  echo -e "${R}"
   echo
 }
 
@@ -86,7 +103,7 @@ BANNER
 print_about_script() {
   local n=${#SKILL_ROWS[@]}
   echo -e "${BOLD}${WHITE}About this script${R}"
-  echo -e "${DIM}  M.ASLAN skills installer runs ${CYAN}npx skills add${R}${DIM} so packaged skills (folders with ${WHITE}SKILL.md${DIM}) are installed into the coding agents you pick.${R}"
+  echo -e "${DIM}  1453Ai skills installer runs ${CYAN}npx skills add${R}${DIM} so packaged skills (folders with ${WHITE}SKILL.md${DIM}) are installed into the coding agents you pick.${R}"
   echo -e "${DIM}  ${WHITE}Flow:${R} pick a category → select skills in that category (repeat for more) → continue → agents (Codex, Cursor, …) → scope → confirm.${R}"
   echo -e "${DIM}  ${WHITE}Catalog:${R} ${n} skills · CLI docs ${BLUE}https://github.com/vercel-labs/skills${R}"
   echo

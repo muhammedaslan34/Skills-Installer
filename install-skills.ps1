@@ -1,4 +1,4 @@
-# Run the M.ASLAN skills installer via Git Bash (same as install-skills.cmd).
+# Run the 1453Ai skills installer via Git Bash (same as install-skills.cmd).
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
