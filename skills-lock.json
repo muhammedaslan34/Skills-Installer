@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "skills": {
+    "ecosystem-security": {
+      "source": "fatih-developer/fth-skills",
+      "sourceType": "github",
+      "computedHash": "4303c724c2c506c6ce64682cef0c333acf6b490de7cca06457c89eb0707e55e6"
+    },
+    "security-orchestrator": {
+      "source": "fatih-developer/fth-skills",
+      "sourceType": "github",
+      "computedHash": "9042cff4c8ea3f87549db912ccc0100bd09383df0097c7860888590665800def"
+    }
+  }
+}

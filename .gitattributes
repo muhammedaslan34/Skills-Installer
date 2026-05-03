@@ -1,0 +1,2 @@
+# Bash requires LF line endings; CRLF breaks quoted strings and arrays on Unix tools.
+*.sh text eol=lf
